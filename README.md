@@ -24,7 +24,7 @@ Or serve the `game/` folder with any static HTTP server and open `game/index.htm
 ## Layout
 
 - `game/` — the playable game (static files, no build step): `index.html`, `style.css`, and `src/` modules with one job each (`world`, `state`, `render`, `character`, `dialogue`, `puzzles`, `input`, `audio`, `main`).
-- `main.ts` — hands the game in: copies `game/` and `screenshots/` to `/output` and writes `dossier.json` with `buildDossier` from `vendor/makefun-game.ts` (the kit's copy, unchanged).
+- `main.ts` — hands the game in. Before copying anything it proves the game on disk is complete: it cross-checks the world data, puzzle code, dialogue gates and page markup against each other, refuses any reference that would leave `game/` or touch the network, and solves the fifteen-move puzzle chain from the opening state to the bloom. It then copies `game/` and `screenshots/` to `/output` (clearing the directory's contents, never removing the directory itself), verifies every staged byte by hash, and writes `dossier.json` with `buildDossier` from `vendor/makefun-game.ts` (the kit's copy, unchanged), re-reading and rebuilding it to prove the bytes are deterministic. Run it with `MAKEFUN_OUTPUT_DIR=out node main.ts`.
 - `screenshots/` — real renders of the game in a browser; the first by name is the cover.
 - `serve.ts` — a tiny local static server for play-testing.
 
