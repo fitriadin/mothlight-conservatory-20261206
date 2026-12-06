@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mothlight Conservatory — a point-and-click adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Mothlight Conservatory, a point and click adventure game">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>The Mothlight Conservatory</h1>
+      <p id="room-name">Conservatory Hall</p>
+    </div>
+    <div id="top-actions">
+      <button id="hint-btn" type="button" title="Ask for a hint (H)">Hint</button>
+      <button id="sound-btn" type="button" title="Toggle sound (M)" aria-pressed="true">Sound on</button>
+      <button id="restart-btn" type="button" title="Start again">Restart</button>
+    </div>
+  </header>
+
+  <section id="scene-wrap" aria-label="Scene">
+    <div id="scene"></div>
+    <div id="hotspots"></div>
+    <div id="wren" aria-hidden="true"></div>
+    <div id="cursor-label" aria-hidden="true"></div>
+    <div id="goal-chip" role="status"></div>
+  </section>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="portrait" aria-hidden="true"></div>
+    <div id="dialogue-text">
+      <p id="speaker">Wren</p>
+      <p id="line">…</p>
+    </div>
+    <button id="continue-btn" type="button" hidden>Continue ▸</button>
+  </section>
+
+  <section id="inventory-bar" aria-label="Inventory">
+    <span id="inventory-label">Satchel</span>
+    <div id="inventory"></div>
+    <p id="selected-note">Click a glowing spot to look and use. Click an item, then a spot, to use it there.</p>
+  </section>
+
+  <div id="win-overlay" hidden role="dialog" aria-labelledby="win-title">
+    <div id="win-card">
+      <div id="win-art"></div>
+      <h2 id="win-title">The Moon Orchid Blooms</h2>
+      <p id="win-text">Moths dust the petals silver, and the whole glasshouse holds its breath. You did it, Wren — the conservatory glows again.</p>
+      <p id="win-stats"></p>
+      <button id="play-again-btn" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="intro-overlay" role="dialog" aria-labelledby="intro-title">
+    <div id="intro-card">
+      <h2 id="intro-title">The Mothlight Conservatory</h2>
+      <p>Dusk after the storm. Tonight the rare <strong>Moon Orchid</strong> can bloom — if it is watered, if moonlight reaches it, and if the night moths find their way in. You are <strong>Wren</strong>, junior keeper of the rooftop glasshouse.</p>
+      <p class="howto">Mouse: click glowing spots; click an item, then a spot, to use it. Keyboard: Tab or arrows move focus, Enter uses, Esc lets go, H asks for a hint.</p>
+      <button id="start-btn" type="button">Begin the evening</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
